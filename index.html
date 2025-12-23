@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mediasoft - Stratégie 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 1. CONFIGURATION & DESIGN CORE */
+        * { box-sizing: border-box; }
+        body {
+            background-color: #0f172a;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            margin: 0;
+            padding: 50px 0;
+            align-items: center;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #020617; 
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 60px;
+            border-radius: 12px;
+            box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Elements de fond */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: -15%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.08) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .slide-container > * { position: relative; z-index: 1; }
+
+        /* Typographie */
+        h1, h2, h3 { 
+            font-family: 'Urbanist', sans-serif; 
+            margin: 0;
+            color: #f8fafc;
+        }
+
+        h1 { font-size: 68px; font-weight: 700; line-height: 1.1; letter-spacing: -1px; }
+        .slide-title { font-size: 42px; font-weight: 600; margin-bottom: 50px; color: #22d3ee; display: flex; align-items: center; gap: 20px; }
+        .slide-title::after { content: ''; height: 2px; flex-grow: 1; background: linear-gradient(90deg, rgba(34, 211, 238, 0.5), transparent); }
+        
+        p, li, td, th { font-size: 19px; line-height: 1.6; color: #cbd5e1; }
+        .accent-text { color: #22d3ee; }
+
+        /* Logo Mediasoft */
+        .logo-box {
+            position: absolute;
+            top: 45px;
+            right: 60px;
+            height: 80px; /* Taille augmentée pour le logo Mediasoft */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo-box img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.1));
+        }
+
+        /* Layouts */
+        .content-area {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* Grilles & Tuiles */
+        .tiled-content { display: flex; gap: 30px; width: 100%; align-items: stretch; }
+        .tile {
+            flex: 1;
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .tile:hover { transform: translateY(-5px); background: rgba(30, 41, 59, 0.6); border-color: #22d3ee; }
+        .tile i.main-icon { font-size: 55px; margin-bottom: 25px; color: #22d3ee; display: block; }
+        .tile h3 { font-size: 26px; margin-bottom: 20px; color: #fff; }
+        .tile ul { list-style: none; padding: 0; margin: 0; text-align: left; }
+        .tile li { margin-bottom: 15px; font-size: 17px; display: flex; align-items: center; gap: 12px; }
+        .tile li i { color: #22d3ee; font-size: 14px; }
+
+        /* Tableaux */
+        .table-layout table { width: 100%; border-collapse: separate; border-spacing: 0 12px; }
+        .table-layout th { text-align: left; padding: 15px 25px; color: #22d3ee; font-weight: 600; text-transform: uppercase; font-size: 15px; letter-spacing: 1.5px; }
+        .table-layout td { background: rgba(30, 41, 59, 0.4); padding: 20px 25px; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+        .table-layout tr td:first-child { border-radius: 15px 0 0 15px; font-weight: 700; color: #fff; width: 300px; font-size: 20px; }
+        .table-layout tr td:last-child { border-radius: 0 15px 15px 0; color: #10b981; font-weight: 700; text-align: right; }
+
+        /* Pipeline Visual */
+        .pipeline-container { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 60px; position: relative; padding: 0 20px; }
+        .pipeline-arrow { position: absolute; top: 45px; left: 80px; right: 80px; height: 4px; background: rgba(255,255,255,0.1); z-index: 0; }
+        .step { width: 22%; text-align: center; z-index: 1; }
+        .step-circle { width: 90px; height: 90px; background: #020617; border: 4px solid #22d3ee; border-radius: 50%; margin: 0 auto 25px; display: flex; align-items: center; justify-content: center; font-size: 32px; color: #fff; box-shadow: 0 0 30px rgba(34, 211, 238, 0.2); }
+        .step.highlight .step-circle { background: #22d3ee; color: #020617; box-shadow: 0 0 40px rgba(34, 211, 238, 0.4); }
+
+        /* Action Cards */
+        .action-card { display: flex; align-items: center; gap: 30px; background: rgba(30, 41, 59, 0.4); padding: 30px; border-radius: 20px; margin-bottom: 25px; border-left: 6px solid #22d3ee; }
+        .action-card i { font-size: 35px; color: #22d3ee; min-width: 50px; text-align: center; }
+
+    </style>
+</head>
+<body>
+
+<!-- SLIDE 1: TITRE & INTRO -->
+<div class="slide-container" id="slide1">
+    <div class="logo-box">
+        <img src="https://www.mediasoft-group.com/wp-content/uploads/2025/12/Mediasoft-550x170-1.png" alt="Logo Mediasoft">
+    </div>
+    <div class="content-area" style="text-align: center;">
+        <h1>Stratégie Partenaires &<br><span class="accent-text">Offres Signatures 2026</span></h1>
+        <p style="font-size: 32px; margin-top: 50px; font-weight: 300; color: #94a3b8; font-style: italic;">
+            « Construire la croissance autour de nos piliers stratégiques »
+        </p>
+    </div>
+</div>
+
+<!-- SLIDE 2: PARTENAIRES STRATÉGIQUES -->
+<div class="slide-container" id="slide2">
+    <div class="logo-box">
+        <img src="https://www.mediasoft-group.com/wp-content/uploads/2025/12/Mediasoft-550x170-1.png" alt="Logo Mediasoft">
+    </div>
+    <h2 class="slide-title">Vos partenaires stratégiques 2026</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <i class="fa-solid fa-laptop-code main-icon"></i>
+                <h3>Workplace / Infra</h3>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Lenovo</li>
+                    <li><i class="fa-solid fa-check"></i> Dell</li>
+                    <li><i class="fa-solid fa-check"></i> Terra (Wortmann)</li>
+                </ul>
+            </div>
+            <div class="tile">
+                <i class="fa-solid fa-network-wired main-icon"></i>
+                <h3>Sécurité réseau</h3>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Fortinet</li>
+                    <li><i class="fa-solid fa-check"></i> Palo Alto Networks</li>
+                </ul>
+            </div>
+            <div class="tile">
+                <i class="fa-solid fa-brain main-icon"></i>
+                <h3>Risque humain</h3>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> KnowBe4</li>
+                    <li><i class="fa-solid fa-check"></i> Sensibilisation</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 3: OFFRES SIGNATURES -->
+<div class="slide-container" id="slide3">
+    <div class="logo-box">
+        <img src="https://www.mediasoft-group.com/wp-content/uploads/2025/12/Mediasoft-550x170-1.png" alt="Logo Mediasoft">
+    </div>
+    <h2 class="slide-title">Nos Offres Signatures 2026</h2>
+    <div class="content-area">
+        <div class="table-layout">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Offre Signature</th>
+                        <th>Descriptif Solution</th>
+                        <th>Objectif Business</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>A — Refresh Parc Sécurisé</td>
+                        <td>Cycle 36/48m, MFA, Chiffrement, Déploiement industriel.</td>
+                        <td>Volume + Marge</td>
+                    </tr>
+                    <tr>
+                        <td>B — Firewall Managed</td>
+                        <td>Upgrade/Remplacement, VPN, Maintenance, Reporting.</td>
+                        <td>Récurrence</td>
+                    </tr>
+                    <tr>
+                        <td>C — Mise en service Site</td>
+                        <td>Kit standard : FW, Wi-Fi, Postes, VLAN clé en main.</td>
+                        <td>Business Ready</td>
+                    </tr>
+                    <tr>
+                        <td>D — Backup Immuable</td>
+                        <td>Stratégie 3-2-1, Tests, Documentation RPO/RTO.</td>
+                        <td>Anti-Ransomware</td>
+                    </tr>
+                    <tr>
+                        <td>E — Programme Cyber</td>
+                        <td>Pentest Essential, Remédiation, KnowBe4.</td>
+                        <td>Réduction Risque</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 4: MACHINE COMMERCIALE -->
+<div class="slide-container" id="slide4">
+    <div class="logo-box">
+        <img src="https://www.mediasoft-group.com/wp-content/uploads/2025/12/Mediasoft-550x170-1.png" alt="Logo Mediasoft">
+    </div>
+    <h2 class="slide-title">Pipeline simple et très vendable</h2>
+    <div class="content-area">
+        <div class="pipeline-container">
+            <div class="pipeline-arrow"></div>
+            <div class="step highlight">
+                <div class="step-circle"><i class="fa-solid fa-fingerprint"></i></div>
+                <h3>Pentest</h3>
+                <p style="font-size: 15px; color: #94a3b8;">La porte d'entrée budget accessible</p>
+            </div>
+            <div class="step">
+                <div class="step-circle"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                <h3>Remédiation</h3>
+                <p style="font-size: 15px; color: #94a3b8;">Le projet concret à valeur tangible</p>
+            </div>
+            <div class="step">
+                <div class="step-circle"><i class="fa-solid fa-award"></i></div>
+                <h3>Re-test</h3>
+                <p style="font-size: 15px; color: #94a3b8;">La preuve d'efficacité pour la direction</p>
+            </div>
+            <div class="step highlight">
+                <div class="step-circle"><i class="fa-solid fa-shield-heart"></i></div>
+                <h3>KnowBe4</h3>
+                <p style="font-size: 15px; color: #94a3b8;">La routine mensuelle & MRR</p>
+            </div>
+        </div>
+        <div style="margin-top: 60px; background: rgba(34, 211, 238, 0.1); border: 1px solid #22d3ee; padding: 25px; border-radius: 15px; display: flex; align-items: center; gap: 20px;">
+            <i class="fa-solid fa-lightbulb" style="font-size: 30px; color: #22d3ee;"></i>
+            <p style="margin: 0; font-weight: 500;">Stratégie : Convertir un audit technique ponctuel en un accompagnement humain récurrent sur 12 mois.</p>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 5: ACTIONS PRIORITAIRES -->
+<div class="slide-container" id="slide5">
+    <div class="logo-box">
+        <img src="https://www.mediasoft-group.com/wp-content/uploads/2025/12/Mediasoft-550x170-1.png" alt="Logo Mediasoft">
+    </div>
+    <h2 class="slide-title">Actions prioritaires T1 2026</h2>
+    <div class="content-area">
+        <div class="action-card">
+            <i class="fa-solid fa-file-invoice"></i>
+            <div>
+                <h3 style="font-size: 24px; color: #fff;">1 page offre KnowBe4 Managed</h3>
+                <p style="margin-top: 5px;">Périmètre, calendrier des campagnes, KPI mensuels et livrables.</p>
+            </div>
+        </div>
+        <div class="action-card">
+            <i class="fa-solid fa-chart-line"></i>
+            <div>
+                <h3 style="font-size: 24px; color: #fff;">Template rapport mensuel KnowBe4</h3>
+                <p style="margin-top: 5px;">Format synthétique pour présentation en comité de direction.</p>
+            </div>
+        </div>
+        <div class="action-card">
+            <i class="fa-solid fa-box-open"></i>
+            <div>
+                <h3 style="font-size: 24px; color: #fff;">Pack commercial “Cyber basique”</h3>
+                <p style="margin-top: 5px;">Pentest Essential + Remédiation 90 jours + KnowBe4 (Abonnement).</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 6: CALL TO ACTION -->
+<div class="slide-container" id="slide6" style="background: radial-gradient(circle at center, #1e293b 0%, #020617 100%);">
+    <div class="content-area" style="text-align: center;">
+        <div style="height: 180px; margin-bottom: 50px;">
+            <img src="https://www.mediasoft-group.com/wp-content/uploads/2025/12/Mediasoft-550x170-1.png" alt="Mediasoft Logo Final" style="height: 100%; width: auto;">
+        </div>
+        <h2 style="font-size: 54px; margin-bottom: 25px;">Prêt à accélérer votre <span class="accent-text">stratégie Cyber ?</span></h2>
+        <p style="font-size: 26px; color: #94a3b8; max-width: 800px; margin: 0 auto;">
+            Contactez-nous pour déployer vos offres signatures dès aujourd’hui et sécuriser vos clients pour 2026.
+        </p>
+        <div style="margin-top: 60px; display: flex; justify-content: center; gap: 50px; font-size: 22px; color: #22d3ee; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 40px;">
+            <span><i class="fa-solid fa-globe"></i> https://www.mediasoft-group.com</span>
+            <span><i class="fa-solid fa-envelope"></i> ibrahim.mokadem@mediasoft-sa.ch</span>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
